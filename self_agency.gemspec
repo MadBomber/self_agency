@@ -32,6 +32,6 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "method_source"
-  spec.add_dependency "ruby_llm"
+  spec.add_dependency "ruby_llm", ">= 2.2"
   spec.add_dependency "ruby_llm-template"
 end

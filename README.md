@@ -51,9 +51,9 @@ Then run `bundle install`. See the [Installation guide](https://madbomber.github
 require "self_agency"
 
 SelfAgency.configure do |config|
-  config.provider = :ollama
-  config.model    = "qwen3-coder:30b"
-  config.api_base = "http://localhost:11434/v1"
+  config.provider = :lms
+  config.model    = "qwen/qwen3.8-27b"
+  config.api_base = "http://localhost:1234/v1"
 end
 
 class Foo
@@ -113,6 +113,21 @@ versions = Foo._source_versions_for(:add)
 
 [Full details →](https://madbomber.github.io/self_agency/guide/source-inspection/)
 
+### Improve a method against examples
+
+Record examples of the expected behavior, then let the method revise itself. A candidate is installed only if it fixes a failing example without breaking a passing one:
+
+```ruby
+foo._("an instance method named 'mean' that averages an Array of numbers",
+      examples: [{ args: [[1, 2, 3]], returns: 2.0 }, { args: [[]], raises: ArgumentError }])
+
+report = foo._improve(:mean)
+report.improved?     #=> true
+report.passed_after  #=> 2
+```
+
+[Full details →](https://madbomber.github.io/self_agency/guide/improving-methods/)
+
 ### Save generated methods to a file
 
 Persist proven methods as a subclass in a Ruby source file:
@@ -140,8 +155,8 @@ end
 
 ```ruby
 SelfAgency.configure do |config|
-  config.provider           = :ollama
-  config.model              = "qwen3-coder:30b"
+  config.provider           = :lms
+  config.model              = "qwen/qwen3.8-27b"
   config.generation_retries = 3
   config.logger             = Logger.new($stdout)
 end

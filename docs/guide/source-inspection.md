@@ -82,7 +82,7 @@ versions.each do |v|
 end
 ```
 
-Each version entry is a Hash with keys `:code`, `:description`, `:instance_id`, and `:at`.
+Each version entry is a Hash with keys `:code`, `:description`, `:scope`, `:instance_id`, and `:at`.
 
 Returns an empty array if no versions exist for the method.
 

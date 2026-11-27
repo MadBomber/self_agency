@@ -8,7 +8,7 @@
 #   - Generated methods can reference existing instance variables
 #   - Class introspection drives smarter code generation
 #
-# Requires a running Ollama instance with the configured model.
+# Requires a running LM Studio server (lms server start) with the configured model.
 
 require_relative "lib/setup"
 

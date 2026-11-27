@@ -132,6 +132,7 @@ nav:
       - Generating Methods: guide/generating-methods.md
       - Scopes: guide/scopes.md
       - Source Inspection: guide/source-inspection.md
+      - Improving Methods: guide/improving-methods.md
       - Saving Methods: guide/saving-methods.md
       - Lifecycle Hooks: guide/lifecycle-hooks.md
       - Configuration: guide/configuration.md
@@ -150,6 +151,7 @@ nav:
       - "Full Workflow (10)": examples/full-workflow.md
       - "Collaborative Robots (11)": examples/collaborative-robots.md
       - "Autonomous Robots (12)": examples/autonomous-robots.md
+      - "Airdrop Planner (14)": examples/airdrop.md
   - Development:
       - Setup: development/setup.md
       - Testing: development/testing.md

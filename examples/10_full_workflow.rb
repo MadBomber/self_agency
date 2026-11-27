@@ -10,7 +10,7 @@
 #   - Source inspection for all generated methods
 #   - End-to-end usage combining all features
 #
-# Requires a running Ollama instance with the configured model.
+# Requires a running LM Studio server (lms server start) with the configured model.
 
 require "fileutils"
 require_relative "lib/setup"

@@ -9,7 +9,7 @@
 #   - Prepend-based MRO means the generated method takes priority
 #   - _source_for returns the new (generated) source
 #
-# Requires a running Ollama instance with the configured model.
+# Requires a running LM Studio server (lms server start) with the configured model.
 
 require_relative "lib/setup"
 

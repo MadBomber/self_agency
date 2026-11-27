@@ -12,7 +12,7 @@
 #   Demo 11 dictates method names and algorithms in the task description.
 #   Demo 12 gives only a high-level goal and lets the LLM decide everything.
 #
-# Requires a running Ollama instance with the configured model.
+# Requires a running LM Studio server (lms server start) with the configured model.
 
 require_relative "robot"
 

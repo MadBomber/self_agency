@@ -1,0 +1,23 @@
+The method was written from this description:
+
+<%= description %>
+
+Current method:
+
+<%= current_code %>
+
+Results of running the current method against its examples:
+
+<%= example_report %>
+<% if previous_error %>
+
+Your previous revision was this code:
+
+<%= previous_code %>
+
+It was rejected for the following reason:
+
+<%= previous_error %>
+
+Please produce a different revision that avoids this problem.
+<% end %>

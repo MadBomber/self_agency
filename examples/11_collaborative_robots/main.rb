@@ -8,7 +8,7 @@
 #   - Three robots collaborating through a shared message bus
 #   - Pipeline execution: data generation -> analysis -> reporting
 #
-# Requires a running Ollama instance with the configured model.
+# Requires a running LM Studio server (lms server start) with the configured model.
 
 require_relative "robot"
 

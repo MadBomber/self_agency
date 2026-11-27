@@ -5,22 +5,29 @@ require "ruby_llm/template"
 
 module SelfAgency
   CONFIG_MUTEX = Mutex.new
+  # Guards lazy creation of per-class mutexes (subclasses of an including class)
+  CLASS_MUTEX_INIT = Mutex.new
+  # Providers that ship as their own gem, loaded on demand by configure.
+  PROVIDER_GEMS = { lms: "ruby_llm-providers-lms" }.freeze
 
   class Configuration
     attr_accessor :provider, :model, :api_base,
                   :request_timeout, :max_retries, :retry_interval,
-                  :template_directory, :generation_retries, :logger
+                  :template_directory, :generation_retries, :logger,
+                  :improvement_rounds, :example_timeout
 
     def initialize
-      @provider           = :ollama
-      @model              = "qwen3-coder:30b"
-      @api_base           = "http://localhost:11434/v1"
-      @request_timeout    = 30
+      @provider           = :lms
+      @model              = "qwen/qwen3.8-27b"
+      @api_base           = "http://localhost:1234/v1"
+      @request_timeout    = 120
       @max_retries        = 1
       @retry_interval     = 0.5
       @template_directory = File.join(__dir__, "prompts")
       @generation_retries = 3
       @logger             = nil
+      @improvement_rounds = 3
+      @example_timeout    = 5
     end
   end
 
@@ -53,10 +60,23 @@ module SelfAgency
       base.instance_variable_set(:@self_agency_mutex, Mutex.new)
     end
 
+    # Require the gem that supplies +provider+ when it is not part of
+    # ruby_llm itself. Providers built into ruby_llm need nothing loaded.
+    # @raise [Error] if the provider's gem is not installed
+    def load_provider!(provider)
+      gem_name = PROVIDER_GEMS[provider.to_sym]
+      return unless gem_name
+
+      require gem_name.tr("-", "/")
+    rescue LoadError
+      raise Error, "provider #{provider.inspect} needs the #{gem_name} gem; add it to your Gemfile"
+    end
+
     private
 
     def apply_ruby_llm_config!
       cfg = configuration
+      load_provider!(cfg.provider)
       provider_key = :"#{cfg.provider}_api_base"
 
       RubyLLM.configure do |c|

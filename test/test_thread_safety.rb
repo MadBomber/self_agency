@@ -2,6 +2,12 @@
 
 require "test_helper"
 
+class MutexParent
+  include SelfAgency
+end
+
+class MutexChild < MutexParent; end
+
 class TestThreadSafety < Minitest::Test
   def setup
     SelfAgency.reset!
@@ -17,6 +23,32 @@ class TestThreadSafety < Minitest::Test
 
   def test_each_including_class_gets_its_own_mutex
     refute_same SampleClass.self_agency_mutex, HookTracker.self_agency_mutex
+  end
+
+  def test_subclass_of_including_class_has_a_mutex
+    assert_instance_of Mutex, MutexChild.self_agency_mutex
+  end
+
+  def test_subclass_mutex_is_its_own
+    refute_same MutexParent.self_agency_mutex, MutexChild.self_agency_mutex
+  end
+
+  def test_subclass_mutex_is_stable_across_calls
+    assert_same MutexChild.self_agency_mutex, MutexChild.self_agency_mutex
+  end
+
+  def test_subclass_runs_the_pipeline
+    configure_self_agency!
+    obj = MutexChild.new
+    obj.define_singleton_method(:self_agency_ask_with_template) do |name, **_vars|
+      name == :shape ? "spec" : "def sa_child_method\n  :child\nend"
+    end
+
+    assert_equal [:sa_child_method], obj._("a method")
+    assert_equal :child, obj.sa_child_method
+  ensure
+    sandbox = MutexChild.instance_variable_get(:@self_agency_instance_sandbox)
+    sandbox.remove_method(:sa_child_method) if sandbox&.method_defined?(:sa_child_method)
   end
 
   # --------------------------------------------------------------------------

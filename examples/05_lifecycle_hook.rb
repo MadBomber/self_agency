@@ -8,7 +8,7 @@
 #   - Hook fires for each method generated
 #   - Persistence pattern: saving generated code to files
 #
-# Requires a running Ollama instance with the configured model.
+# Requires a running LM Studio server (lms server start) with the configured model.
 
 require_relative "lib/setup"
 

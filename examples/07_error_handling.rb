@@ -9,7 +9,7 @@
 #   - Calling _() before configure raises SelfAgency::Error
 #   - Defensive usage patterns
 #
-# This example does NOT require a running Ollama instance.
+# This example does NOT require a running LM Studio server.
 
 require_relative "../lib/self_agency"
 
@@ -46,9 +46,9 @@ puts
 # --- Validation errors via private helpers ---
 puts "=== ValidationError examples ==="
 SelfAgency.configure do |config|
-  config.provider = :ollama
-  config.model    = "qwen3-coder:30b"
-  config.api_base = "http://localhost:11434/v1"
+  config.provider = :lms
+  config.model    = "qwen/qwen3.8-27b"
+  config.api_base = "http://localhost:1234/v1"
 end
 
 widget = Widget.new

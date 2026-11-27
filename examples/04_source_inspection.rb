@@ -9,7 +9,7 @@
 #   - Original description appears as a comment header
 #   - Fallback to method_source for file-defined methods
 #
-# Requires a running Ollama instance with the configured model.
+# Requires a running LM Studio server (lms server start) with the configured model.
 
 require_relative "lib/setup"
 

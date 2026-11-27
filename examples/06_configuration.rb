@@ -9,7 +9,7 @@
 #   - SelfAgency.reset! and SelfAgency.ensure_configured!
 #   - Custom template_directory configuration
 #
-# This example does NOT require a running Ollama instance for
+# This example does NOT require a running LM Studio server for
 # the configuration inspection parts. Only the final generation
 # call requires a live LLM.
 
@@ -38,9 +38,9 @@ puts
 
 puts "=== Configuring with custom values ==="
 SelfAgency.configure do |config|
-  config.provider        = :ollama
-  config.model           = "qwen3-coder:30b"
-  config.api_base        = "http://localhost:11434/v1"
+  config.provider        = :lms
+  config.model           = "qwen/qwen3.8-27b"
+  config.api_base        = "http://localhost:1234/v1"
   config.request_timeout = 60
   config.max_retries     = 3
   config.retry_interval  = 1.0
@@ -78,9 +78,9 @@ puts
 
 puts "=== Custom template directory ==="
 SelfAgency.configure do |config|
-  config.provider           = :ollama
-  config.model              = "qwen3-coder:30b"
-  config.api_base           = "http://localhost:11434/v1"
+  config.provider           = :lms
+  config.model              = "qwen/qwen3.8-27b"
+  config.api_base           = "http://localhost:1234/v1"
   config.template_directory = "/tmp/my_custom_prompts"
 end
 puts "template_directory: #{SelfAgency.configuration.template_directory}"
@@ -89,9 +89,9 @@ puts
 # Restore standard config for any follow-up usage
 SelfAgency.reset!
 SelfAgency.configure do |config|
-  config.provider = :ollama
-  config.model    = "qwen3-coder:30b"
-  config.api_base = "http://localhost:11434/v1"
+  config.provider = :lms
+  config.model    = "qwen/qwen3.8-27b"
+  config.api_base = "http://localhost:1234/v1"
 end
 puts "=== Configuration restored for live usage ==="
-puts "Ready to generate methods (requires running Ollama)."
+puts "Ready to generate methods (requires a running LM Studio server)."

@@ -12,7 +12,12 @@ lib/self_agency/prompts/
   generate/
     system.txt.erb    # System prompt for the generate stage
     user.txt.erb      # User prompt for the generate stage
+  improve/
+    system.txt.erb    # System prompt for _improve
+    user.txt.erb      # User prompt for _improve
 ```
+
+The `improve` pair is used only by [`_improve`](improving-methods.md). Its system template receives `class_name`, `ivars` and `methods`; its user template receives `description`, `current_code`, `example_report`, `previous_code` and `previous_error` (the last two are `nil` unless the previous round's candidate was rejected). A custom template directory must contain this pair for `_improve` to work.
 
 ## Shape Stage Templates
 
@@ -104,7 +109,7 @@ Please fix the issue and generate corrected code.
 
 The default prompts are tuned for general-purpose code generation, but different providers and models respond best to different prompt styles. You may want to customize templates when:
 
-- **Switching providers or models** -- A prompt that works well with Ollama's Qwen may produce poor results with OpenAI's GPT-4o or Anthropic's Claude. Some models need more explicit instructions; others perform better with fewer constraints. Smaller models may need step-by-step algorithmic guidance that a larger model would find redundant.
+- **Switching providers or models** -- A prompt that works well with a local Qwen model may produce poor results with OpenAI's GPT-4o or Anthropic's Claude. Some models need more explicit instructions; others perform better with fewer constraints. Smaller models may need step-by-step algorithmic guidance that a larger model would find redundant.
 - **Domain-specific generation** -- If your class operates in a specific domain (financial calculations, data science, text processing), you can add domain rules and conventions directly into the system prompt so every generated method follows them.
 - **Code style enforcement** -- You may want generated methods to follow your project's conventions: frozen string literals, specific naming patterns, guard clauses, or particular error handling styles.
 - **Controlling output format** -- Some models wrap output in markdown fences or include chain-of-thought reasoning despite instructions not to. Tailoring the prompt to your model's quirks reduces the sanitization needed.

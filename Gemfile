@@ -14,4 +14,7 @@ group :development, :test do
   gem "minitest", "~> 5.16"
   gem "debug_me"
   gem "simplecov", require: false
+
+  # The default provider. Loaded on demand by SelfAgency.configure.
+  gem "ruby_llm-providers-lms", require: false
 end

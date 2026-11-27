@@ -2,6 +2,12 @@
 
 require "test_helper"
 
+class SourceParent
+  include SelfAgency
+end
+
+class SourceChild < SourceParent; end
+
 class TestSourceFor < Minitest::Test
   def setup
     SelfAgency.reset!
@@ -274,5 +280,45 @@ class TestSourceFor < Minitest::Test
   ensure
     sandbox = SampleClass.instance_variable_get(:@self_agency_instance_sandbox)
     sandbox.remove_method(:self_agency_ver_str) if sandbox&.method_defined?(:self_agency_ver_str)
+  end
+
+  # --------------------------------------------------------------------------
+  # Subclasses see methods generated on their parent
+  # --------------------------------------------------------------------------
+
+  def test_subclass_source_for_finds_method_generated_on_parent
+    configure_self_agency!
+    generated_code = "def sa_inherited_src\n  1\nend"
+    obj = SourceParent.new
+    obj.define_singleton_method(:self_agency_ask_with_template) do |name, **_vars|
+      name == :shape ? "spec" : generated_code
+    end
+    obj._("a parent method")
+
+    assert_equal "# a parent method\n#{generated_code}", SourceChild._source_for(:sa_inherited_src)
+    assert_equal 1, SourceChild._source_versions_for(:sa_inherited_src).length
+  ensure
+    sandbox = SourceParent.instance_variable_get(:@self_agency_instance_sandbox)
+    sandbox.remove_method(:sa_inherited_src) if sandbox&.method_defined?(:sa_inherited_src)
+  end
+
+  def test_subclass_generation_shadows_parent_source
+    configure_self_agency!
+    [[SourceParent, "def sa_shadowed\n  :parent\nend", "parent version"],
+     [SourceChild,  "def sa_shadowed\n  :child\nend",  "child version"]].each do |klass, code, desc|
+      obj = klass.new
+      obj.define_singleton_method(:self_agency_ask_with_template) do |name, **_vars|
+        name == :shape ? "spec" : code
+      end
+      obj._(desc)
+    end
+
+    assert_equal "# child version\ndef sa_shadowed\n  :child\nend", SourceChild._source_for(:sa_shadowed)
+    assert_equal "# parent version\ndef sa_shadowed\n  :parent\nend", SourceParent._source_for(:sa_shadowed)
+  ensure
+    [SourceParent, SourceChild].each do |klass|
+      sandbox = klass.instance_variable_get(:@self_agency_instance_sandbox)
+      sandbox.remove_method(:sa_shadowed) if sandbox&.method_defined?(:sa_shadowed)
+    end
   end
 end
