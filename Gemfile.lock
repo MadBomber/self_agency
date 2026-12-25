@@ -3,7 +3,7 @@ PATH
   specs:
     self_agency (0.0.1)
       method_source
-      ruby_llm (>= 2.2)
+      ruby_llm (>= 2.2, < 2.3)
       ruby_llm-template
 
 GEM
